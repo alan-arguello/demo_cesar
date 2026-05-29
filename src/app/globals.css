@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f2f3ed;
+  --foreground: #101818;
+  --ink: #101818;
+  --stone: #f2f3ed;
+  --forest: #314d39;
+  --muted: #617065;
+  --lime: #dfff9c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-forest: var(--forest);
+  --color-muted: var(--muted);
+  --color-lime-100: #efffd2;
+  --color-lime-200: var(--lime);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 25% 100%, 100% 33.333%;
+}
+
+@media (max-width: 767px) {
+  .hero-grid {
+    background-size: 50% 100%, 100% 33.333%;
+  }
 }
